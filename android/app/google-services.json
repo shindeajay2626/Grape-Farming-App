@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "340172836193",
+    "project_id": "grape-farming-app-6c346",
+    "storage_bucket": "grape-farming-app-6c346.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340172836193:android:6462c466dbc2e2ee038920",
+        "android_client_info": {
+          "package_name": "com.grapefarming.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9rbJ7Dcm_SmvjBfnbKQMQqyjzOnzE01Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

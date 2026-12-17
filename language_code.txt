@@ -1,0 +1,114 @@
+﻿import 'package:flutter/material.dart';
+
+class LanguageScreen extends StatefulWidget {
+  const LanguageScreen({super.key});
+
+  @override
+  State<LanguageScreen> createState() =>
+      _LanguageScreenState();
+}
+
+class _LanguageScreenState
+    extends State<LanguageScreen> {
+  String _selectedLanguage = 'English';
+
+  final List<String> _languages = [
+    'English',
+    'à¤®à¤°à¤¾à¤ à¥€',
+    'à¤¹à¤¿à¤¨à¥à¤¦à¥€',
+  ];
+
+  void _changeLanguage(String language) {
+    setState(() {
+      _selectedLanguage = language;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '$language selected',
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Language',
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          const Padding(
+            padding: EdgeInsets.all(8),
+            child: Text(
+              'Select Language',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          Card(
+            child: RadioGroup<String>(
+              groupValue: _selectedLanguage,
+              onChanged: (String? value) {
+                if (value == null) {
+                  return;
+                }
+
+                _changeLanguage(value);
+              },
+              child: Column(
+                children: _languages.map(
+                      (String language) {
+                    return RadioListTile<String>(
+                      value: language,
+                      title: Text(language),
+                      secondary: const Icon(
+                        Icons.language,
+                      ),
+                    );
+                  },
+                ).toList(),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.info_outline,
+                    color: Colors.green,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Selected language: '
+                          '$_selectedLanguage',
+                      style: TextStyle(
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
